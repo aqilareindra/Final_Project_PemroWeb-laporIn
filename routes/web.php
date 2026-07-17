@@ -22,7 +22,13 @@ require __DIR__.'/auth.php';
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/lapor', [ReportController::class, 'create']);
-    Route::post('/lapor', [ReportController::class, 'store']);
+    Route::get('/lapor', [ReportController::class, 'create'])
+        ->name('reports.create');
+
+    Route::post('/lapor', [ReportController::class, 'store'])
+        ->name('reports.store');
+
+    Route::get('/laporan-saya', [ReportController::class, 'index'])
+        ->name('reports.index');
 
 });

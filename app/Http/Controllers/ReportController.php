@@ -7,6 +7,16 @@ use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
+    public function index()
+    {
+        $reports = auth()->user()
+            ->reports()
+            ->latest()
+            ->get();
+
+        return view('reports.index', compact('reports'));
+    }
+
     public function create()
     {
         return view('lapor');
@@ -33,7 +43,8 @@ class ReportController extends Controller
             'status' => 'Menunggu',
         ]);
 
-        return redirect('/lapor')
+        return redirect()
+            ->route('reports.create')
             ->with('success', 'Laporan berhasil dikirim.');
     }
 }
