@@ -39,4 +39,7 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/laporan-saya/{report}', [ReportController::class, 'update'])
         ->name('reports.update');
+
+    Route::delete('/laporan-saya/{report}', [ReportController::class, 'destroy'])
+        ->name('reports.destroy');
 });
