@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
 
-        $table->string('location');
-        $table->string('category');
-        $table->text('description');
-        $table->string('photo');
-        $table->string('status')->default('Menunggu');
+            $table->string('location');
+            $table->string('category');
+            $table->text('description');
+            $table->string('photo');
+            $table->string('status')->default('Menunggu');
 
             $table->timestamps();
         });
