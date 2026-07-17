@@ -24,6 +24,8 @@ class ReportController extends Controller
         $photoPath = $request->file('photo')->store('reports', 'public');
 
         Report::create([
+            'user_id' => auth()->id(),
+
             'location' => $request->location,
             'category' => $request->category,
             'description' => $request->description,
