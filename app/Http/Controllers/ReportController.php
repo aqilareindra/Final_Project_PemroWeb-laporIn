@@ -47,4 +47,28 @@ class ReportController extends Controller
             ->route('reports.create')
             ->with('success', 'Laporan berhasil dikirim.');
     }
+
+    public function show(Report $report)
+    {
+        abort_if(
+            $report->user_id !== auth()->id(),
+            403
+        );
+
+        return view('reports.show', compact('report'));
+    }
+
+    public function edit(Report $report)
+    {
+        abort_if(
+            $report->user_id !== auth()->id(),
+            403
+        );
+
+        if ($report->status !== 'Menunggu') {
+            abort(403, 'Laporan yang sedang diproses atau selesai tidak dapat diedit.');
+        }
+
+        return view('reports.edit', compact('report'));
+    }
 }

@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 Route::middleware('auth')->group(function () {
 
@@ -31,4 +31,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan-saya', [ReportController::class, 'index'])
         ->name('reports.index');
 
+    Route::get('/laporan-saya/{report}', [ReportController::class, 'show'])
+        ->name('reports.show');
+
+    Route::get('/laporan-saya/{report}/edit', [ReportController::class, 'edit'])
+        ->name('reports.edit');
+
+    Route::put('/laporan-saya/{report}', [ReportController::class, 'update'])
+        ->name('reports.update');
 });
