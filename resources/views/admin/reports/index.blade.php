@@ -1,0 +1,152 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight">
+            Semua Laporan
+        </h2>
+    </x-slot>
+
+    <form method="GET" action="{{ route('admin.reports.index') }}" class="mx-20 my-6 flex items-center gap-4">
+
+        <select name="status"
+            class="border rounded-lg px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700">
+
+            <option value="">Semua Status</option>
+
+            <option value="Menunggu" {{ request('status') == 'Menunggu' ? 'selected' : '' }}>
+                Menunggu
+            </option>
+
+            <option value="Diproses" {{ request('status') == 'Diproses' ? 'selected' : '' }}>
+                Diproses
+            </option>
+
+            <option value="Selesai" {{ request('status') == 'Selesai' ? 'selected' : '' }}>
+                Selesai
+            </option>
+
+        </select>
+
+        <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+            Filter
+        </button>
+
+    </form>
+
+    <div class="py-8">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+
+                <table class="min-w-full">
+
+                    <thead class="bg-gray-100 dark:bg-gray-700">
+
+                        <tr>
+
+                            <th class="px-6 py-3 text-left text-gray-900 dark:text-gray-100">
+                                Pelapor
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-gray-900 dark:text-gray-100">
+                                Lokasi
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-gray-900 dark:text-gray-100">
+                                Kategori
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-gray-900 dark:text-gray-100">
+                                Status
+                            </th>
+
+                            <th class="px-6 py-3 text-center text-gray-900 dark:text-gray-100">
+                                Aksi
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($reports as $report)
+                            <tr class="border-t border-gray-200 dark:border-gray-700">
+
+                                <td class="px-6 py-4 text-gray-900 dark:text-gray-100">
+                                    {{ $report->user->name }}
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-900 dark:text-gray-100">
+                                    {{ $report->location }}
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-900 dark:text-gray-100">
+                                    {{ $report->category }}
+                                </td>
+
+                                <td class="px-6 py-4">
+
+                                    <span
+                                        class="px-3 py-1 rounded-full text-sm font-semibold
+
+    @if ($report->status == 'Menunggu') bg-yellow-500 text-white
+
+    @elseif($report->status == 'Diproses')
+        bg-blue-600 text-white
+
+    @else
+        bg-green-600 text-white @endif
+">
+                                        {{ $report->status }}
+                                    </span>
+
+                                </td>
+
+                                <td class="px-6 py-4 text-center">
+
+                                    <a href="{{ route('admin.reports.show', $report) }}"
+                                        class="text-blue-500 hover:text-blue-700">
+                                        Detail
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td colspan="7" class="py-10 text-center">
+
+                                    <div class="text-gray-400">
+
+                                        <div class="text-5xl mb-3">
+                                            📄
+                                        </div>
+
+                                        <p class="text-lg">
+                                            Tidak ada laporan ditemukan.
+                                        </p>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+                <div class="mt-6">
+                    {{ $reports->links() }}
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</x-app-layout>

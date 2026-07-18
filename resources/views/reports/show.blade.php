@@ -62,38 +62,15 @@
                              </h3>
 
                              @if ($report->status == 'Menunggu')
-                                 <div class="mt-8">
-
-                                     <a href="{{ route('reports.edit', $report) }}"
-                                         class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded">
-                                         Edit Laporan
-                                     </a>
-
-                                 </div>
-
-                                 @if ($report->status === 'Menunggu')
-                                     <form action="{{ route('reports.destroy', $report) }}" method="POST"
-                                         class="mt-3" onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
-
-                                         @csrf
-                                         @method('DELETE')
-
-                                         <button type="submit"
-                                             class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded">
-                                             Hapus Laporan
-                                         </button>
-
-                                     </form>
-                                 @endif
-                                 <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
+                                 <span class="bg-yellow-500 text-yellow-800 px-3 py-1 rounded-full text-sm">
                                      {{ $report->status }}
                                  </span>
                              @elseif($report->status == 'Diproses')
-                                 <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                                 <span class="bg-blue-500 text-blue-800 px-3 py-1 rounded-full text-sm">
                                      {{ $report->status }}
                                  </span>
                              @else
-                                 <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                                 <span class="bg-green-500 text-green-800 px-3 py-1 rounded-full text-sm">
                                      {{ $report->status }}
                                  </span>
                              @endif
@@ -111,6 +88,34 @@
                              </p>
 
                          </div>
+
+                         @if ($report->status === 'Menunggu')
+                             <div class="mt-8 flex gap-3">
+
+                                 <a href="{{ route('reports.edit', $report) }}"
+                                     class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded-lg transition">
+
+                                     Edit Laporan
+
+                                 </a>
+
+                                 <form action="{{ route('reports.destroy', $report) }}" method="POST"
+                                     onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
+
+                                     @csrf
+                                     @method('DELETE')
+
+                                     <button type="submit"
+                                         class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg transition">
+
+                                         Hapus Laporan
+
+                                     </button>
+
+                                 </form>
+
+                             </div>
+                         @endif
 
                      </div>
 
