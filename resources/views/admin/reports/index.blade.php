@@ -5,37 +5,59 @@
         </h2>
     </x-slot>
 
-    <form method="GET" action="{{ route('admin.reports.index') }}" class="mx-20 my-6 flex items-center gap-4">
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 mt-6">
 
-        <select name="status"
-            class="border rounded-lg px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700">
+        <a href="{{ route('admin.dashboard') }}"
+            class="inline-flex items-center text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition">
 
-            <option value="">Semua Status</option>
+            ← Kembali ke Dashboard
 
-            <option value="Menunggu" {{ request('status') == 'Menunggu' ? 'selected' : '' }}>
-                Menunggu
-            </option>
+        </a>
 
-            <option value="Diproses" {{ request('status') == 'Diproses' ? 'selected' : '' }}>
-                Diproses
-            </option>
+    </div>
 
-            <option value="Selesai" {{ request('status') == 'Selesai' ? 'selected' : '' }}>
-                Selesai
-            </option>
+    <form method="GET" action="{{ route('admin.reports.index') }}"
+        class="max-w-7xl mx-auto sm:px-6 lg:px-8 mt-6 mb-6 flex items-center justify-between">
 
-        </select>
+        <div class="flex items-center gap-3">
 
-        <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
-            Filter
-        </button>
+            <label class="font-medium text-gray-700 dark:text-gray-200">
+                Status
+            </label>
+
+            <select name="status"
+                class="border rounded-lg px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700">
+
+                <option value="">Semua</option>
+
+                <option value="Menunggu" {{ request('status') == 'Menunggu' ? 'selected' : '' }}>
+                    Menunggu
+                </option>
+
+                <option value="Diproses" {{ request('status') == 'Diproses' ? 'selected' : '' }}>
+                    Diproses
+                </option>
+
+                <option value="Selesai" {{ request('status') == 'Selesai' ? 'selected' : '' }}>
+                    Selesai
+                </option>
+
+            </select>
+
+            <button class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
+
+                Terapkan
+
+            </button>
+
+        </div>
 
     </form>
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
-            <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 shadow rounded-xl overflow-hidden">
 
                 <table class="min-w-full">
 
@@ -105,7 +127,7 @@
                                 <td class="px-6 py-4 text-center">
 
                                     <a href="{{ route('admin.reports.show', $report) }}"
-                                        class="text-blue-500 hover:text-blue-700">
+                                        class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
                                         Detail
                                     </a>
 
@@ -140,7 +162,7 @@
 
                 </table>
 
-                <div class="mt-6">
+                <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
                     {{ $reports->links() }}
                 </div>
 
