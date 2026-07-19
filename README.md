@@ -1,4 +1,22 @@
-# laporIn
+<p align="center">
+  <img src="./img/laporIn.png" width="">
+</p>
+
+<h1 align="center">LaporIn</h1>
+
+<h2 align="center">
+Sistem Pelaporan Fasilitas Kampus berbasis Laravel
+</h2>
+
+<p align="center">
+
+![Laravel](https://img.shields.io/badge/Laravel-12-red)
+![PHP](https://img.shields.io/badge/PHP-8.4-blue)
+![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
+
+</p>
+
 ## Deskripsi Sistem
 LaporIn adalah aplikasi pelaporan fasilitas kampus berbasis web yang memungkinkan mahasiswa melaporkan kerusakan atau permasalahan fasilitas kampus. Laporan kemudian dikelola oleh admin untuk diproses hingga selesai.
 
@@ -22,6 +40,15 @@ LaporIn adalah aplikasi pelaporan fasilitas kampus berbasis web yang memungkinka
 -Menunggu
 -Diproses
 -Selesai
+
+## Tech Stack
+- Laravel 12
+- PHP 8.4
+- MySQL
+- Tailwind CSS
+- Breeze Authentication
+- Blade Template Engine
+- XAMPP
 
 # Cara menggunakan aplikasi:
 -Jalankan server Laravel.
