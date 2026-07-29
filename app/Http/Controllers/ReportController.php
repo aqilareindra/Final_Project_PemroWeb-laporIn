@@ -111,7 +111,7 @@ class ReportController extends Controller
         return redirect()
             ->route('reports.show', $report)
             ->with('success', 'Laporan berhasil diperbarui.');
-    }
+    } 
 
     public function destroy(Report $report)
     {

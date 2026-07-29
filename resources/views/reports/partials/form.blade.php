@@ -1,30 +1,56 @@
-<div class="mb-4">
-    <label class="block font-medium mb-1 text-gray-900 dark:text-gray-100">
+{{-- Lokasi --}}
+<div class="mb-6">
+
+    <label for="location"
+        class="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">
         Lokasi
     </label>
 
     <input
+        id="location"
         type="text"
         name="location"
-        class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700"
         value="{{ old('location', $report->location ?? '') }}"
+        placeholder="Masukkan lokasi fasilitas"
+        class="w-full
+        border border-slate-300 dark:border-slate-600
+        rounded-xl
+        px-4 py-3
+        bg-white dark:bg-slate-900
+        text-slate-800 dark:text-slate-100
+        placeholder-slate-400 dark:placeholder-slate-500
+        focus:border-blue-500 focus:ring-blue-500
+        transition"
     >
 
     @error('location')
-        <p class="text-red-500 text-sm mt-1">
+        <p class="text-red-600 dark:text-red-400 text-sm mt-2">
             {{ $message }}
         </p>
     @enderror
+
 </div>
 
-<div class="mb-4">
-    <label class="block font-medium mb-1 text-gray-900 dark:text-gray-100">
+
+{{-- Kategori --}}
+<div class="mb-6">
+
+    <label for="category"
+        class="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">
         Kategori
     </label>
 
     <select
+        id="category"
         name="category"
-        class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700"
+        class="w-full
+        border border-slate-300 dark:border-slate-600
+        rounded-xl
+        px-4 py-3
+        bg-white dark:bg-slate-900
+        text-slate-800 dark:text-slate-100
+        focus:border-blue-500 focus:ring-blue-500
+        transition"
     >
 
         <option value="">-- Pilih Kategori --</option>
@@ -52,46 +78,84 @@
     </select>
 
     @error('category')
-        <p class="text-red-500 text-sm mt-1">
+        <p class="text-red-600 dark:text-red-400 text-sm mt-2">
             {{ $message }}
         </p>
     @enderror
+
 </div>
 
-<div class="mb-4">
 
-    <label class="block font-medium mb-1 text-gray-900 dark:text-gray-100">
+{{-- Deskripsi --}}
+<div class="mb-6">
+
+    <label for="description"
+        class="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">
         Deskripsi
     </label>
 
     <textarea
+        id="description"
         name="description"
-        rows="5"
-        class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-900 dark:text-white dark:border-gray-700"
+        rows="6"
+        placeholder="Jelaskan masalah fasilitas yang ingin dilaporkan..."
+        class="w-full
+        border border-slate-300 dark:border-slate-600
+        rounded-xl
+        px-4 py-3
+        bg-white dark:bg-slate-900
+        text-slate-800 dark:text-slate-100
+        placeholder-slate-400 dark:placeholder-slate-500
+        focus:border-blue-500 focus:ring-blue-500
+        transition
+        resize-none"
     >{{ old('description', $report->description ?? '') }}</textarea>
 
     @error('description')
-        <p class="text-red-500 text-sm mt-1">
+        <p class="text-red-600 dark:text-red-400 text-sm mt-2">
             {{ $message }}
         </p>
     @enderror
 
 </div>
 
-<div class="mb-6">
 
-    <label class="block font-medium mb-1 text-gray-900 dark:text-gray-100">
+{{-- Foto --}}
+<div class="mb-8">
+
+    <label for="photo"
+        class="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">
         Foto
     </label>
 
     <input
+        id="photo"
         type="file"
         name="photo"
-        class="w-full text-gray-900 dark:text-gray-100"
+        class="w-full
+        border border-slate-300 dark:border-slate-600
+        rounded-xl
+        px-4 py-3
+        bg-white dark:bg-slate-900
+        text-slate-700 dark:text-slate-200
+        file:mr-4
+        file:py-2
+        file:px-4
+        file:rounded-lg
+        file:border-0
+        file:bg-blue-600
+        file:text-white
+        file:font-medium
+        hover:file:bg-blue-700
+        transition"
     >
 
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        Upload foto yang menunjukkan kondisi fasilitas yang dilaporkan.
+    </p>
+
     @error('photo')
-        <p class="text-red-500 text-sm mt-1">
+        <p class="text-red-600 dark:text-red-400 text-sm mt-2">
             {{ $message }}
         </p>
     @enderror
